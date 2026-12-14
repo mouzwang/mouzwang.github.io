@@ -1,0 +1,243 @@
+/* ==========================================================================
+ * Mouzwang Personal Blog · Editorial Paper-Zine Design System
+ * Inspired by justin3go.com's crisp editorial palette, hollow serif watermarks,
+ * and tactile torn-paper accents, tailored for 王鱼 (mouzwang).
+ * ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --vp-c-blue-1: #2949a4;
+  --vp-c-blue-2: #1d3b8f;
+  --vp-c-blue-3: #5b78c7;
+  --vp-c-blue-soft: rgba(41, 73, 164, 0.1);
+
+  --vp-c-gold-1: #d5b811;
+  --vp-c-gold-2: #ecce23;
+  --vp-c-gold-3: #aa9100;
+  --vp-c-gold-soft: rgba(213, 184, 17, 0.14);
+
+  --vp-c-brand-1: var(--vp-c-blue-1);
+  --vp-c-brand-2: var(--vp-c-blue-2);
+  --vp-c-brand-3: var(--vp-c-blue-3);
+  --vp-c-brand-soft: var(--vp-c-blue-soft);
+
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-soft: #f7f8fb;
+  --vp-c-bg-mute: #eff1f6;
+  --vp-c-text-1: #1c1e26;
+  --vp-c-text-2: #525969;
+  --vp-c-text-3: #838b9d;
+  --vp-c-divider: #e6e9f0;
+  --vp-c-border: #dce1ec;
+
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --vp-font-family-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-editorial-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-brand-script: "Caveat", "Noto Serif SC", Georgia, serif;
+
+  --paper-sheet: color-mix(in srgb, var(--vp-c-bg) 93%, var(--vp-c-brand-1) 7%);
+  --paper-warm: #f6f7fa;
+  --paper-shadow: 0 10px 30px -18px rgba(20, 32, 68, 0.18);
+  --paper-button-edge: polygon(
+    0 7%, 8% 1%, 19% 5%, 32% 0, 46% 4%, 62% 1%, 77% 5%, 91% 0, 100% 5%,
+    98% 31%, 100% 55%, 98% 77%, 100% 95%,
+    87% 100%, 72% 96%, 57% 100%, 43% 95%, 29% 100%, 15% 96%, 1% 100%,
+    2% 74%, 0 50%, 2% 27%
+  );
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+.dark {
+  color-scheme: dark;
+
+  --vp-c-brand-1: var(--vp-c-gold-2);
+  --vp-c-brand-2: var(--vp-c-gold-1);
+  --vp-c-brand-3: var(--vp-c-gold-3);
+  --vp-c-brand-soft: var(--vp-c-gold-soft);
+
+  --vp-c-bg: #17181c;
+  --vp-c-bg-soft: #1f2026;
+  --vp-c-bg-mute: #272932;
+  --vp-c-text-1: #eef0f6;
+  --vp-c-text-2: #a5acc0;
+  --vp-c-text-3: #788096;
+  --vp-c-divider: #2b2d36;
+  --vp-c-border: #333642;
+
+  --paper-sheet: color-mix(in srgb, var(--vp-c-bg) 91%, var(--vp-c-brand-1) 9%);
+  --paper-warm: #21232b;
+  --paper-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.55);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]):not(.dark) {
+  color-scheme: light;
+}
+
+/* Selection & Focus */
+::selection {
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-bg);
+}
+
+:where(a:any-link, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Top Navbar Editorial Branding */
+.VPNavBar {
+  background-color: color-mix(in srgb, var(--vp-c-bg) 92%, transparent) !important;
+  backdrop-filter: blur(12px);
+}
+
+.VPNavBarTitle .title {
+  font-family: var(--font-brand-script);
+  font-size: 26px !important;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.VPNavBarMenuLink {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+/* Signature Hollow Serif Watermark */
+.hollow-text {
+  font-family: var(--font-editorial-serif);
+  color: var(--vp-c-bg);
+  -webkit-text-stroke: 1.1px var(--vp-c-text-1);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Clean Typography in Docs & Posts */
+.vp-doc a {
+  text-decoration: none;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+.vp-doc a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vp-doc img {
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+}
+
+/* Clean custom blocks without heavy left bars */
+.vp-doc .custom-block {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+}
+
+/* Native <dialog> scroll containment & backdrop (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 16px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.35);
+  padding: 0;
+  max-width: min(680px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+}
+
+dialog::backdrop {
+  background: rgba(15, 18, 28, 0.56);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Visually hidden helper for screen readers */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Blog post header metadata */
+.post-doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+.post-doc-meta time {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  color: var(--vp-c-brand-1);
+}
+
+.post-doc-meta .meta-sep {
+  opacity: 0.4;
+}
+
+.post-doc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.post-doc-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-border);
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
+}
+
+.post-back-bar {
+  margin-bottom: 16px;
+}
+
+.post-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 32px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  text-decoration: none !important;
+  transition: color 0.18s ease;
+}
+
+.post-back-link:hover {
+  color: var(--vp-c-brand-1);
+}
+
+/* Portfolio full-bleed home override */
+.portfolio-page .VPContent.is-home {
+  padding-bottom: 0;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+* {
+  scrollbar-width: thin;
+}
